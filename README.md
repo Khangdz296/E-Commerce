@@ -12,8 +12,16 @@ Một dự án website thương mại điện tử được xây dựng trên n�
 * **Web Server:** Apache Tomcat 10 ![Tomcat](https://img.shields.io/badge/Tomcat-10.1-brightgreen?logo=apache-tomcat&logoColor=white)
 
 ## Hướng dẫn cài đặt và chạy dự án (Local Development)
+### Cách 1: Chạy nhanh (Dành cho người dùng)
+Nếu bạn không muốn tự build mã nguồn, bạn có thể tải bản chạy sẵn tại đây:
+1. Vào mục [**Releases**](https://github.com/Khangdz296/E-Commerce/releases/latest).
+2. Tải file `project-web-1.0-SNAPSHOT.jar` về máy.
+3. Cài đặt Database theo **Bước 2** bên dưới.
+4. Chạy lệnh: `java -jar project-web-1.0-SNAPSHOT.jar`
+### Cách 2: Chạy trên môi trường Dev (Dành cho lập trình viên)
+Để tùy chỉnh hoặc phát triển thêm, máy của bạn cần có:
 
-Để chạy dự án này trên máy cá nhân, bạn cần cài đặt sẵn JDK, MySQL (XAMPP/Workbench) và Maven.
+JDK 17+ | MySQL 8.x | Maven 3.8+
 
 ### Bước 1: Clone mã nguồn
 ```bash
@@ -56,6 +64,12 @@ Sau khi Terminal hiển thị dòng chữ Running Application at: http://localho
 http://localhost:8080/home
 ```
 ## Các chức năng chính
+
+| Vai trò | Chức năng nổi bật |
+| :--- | :--- |
+| **Người dùng** | Xem sản phẩm, Giỏ hàng, Đặt hàng (Buy Now), Theo dõi đơn hàng, Tìm kiếm. |
+| **Admin** | Quản lý sản phẩm, Danh mục, Đơn hàng, Thống kê doanh thu, Quản lý User. |
+| **Hệ thống** | Bảo mật phân quyền, Gửi Mail thông báo, Tự động tính toán Coupon. |
 
 ### Dành cho Khách hàng (User)
 * **Tài khoản:**
