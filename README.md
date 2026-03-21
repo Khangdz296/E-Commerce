@@ -89,3 +89,23 @@ http://localhost:8080/home
   * Hiển thị biểu đồ, thống kê dữ liệu bán hàng và theo dõi tình hình kinh doanh tổng quan.
 
 ## Giao diện
+### 1. Giao diện Khách hàng (Client Side)
+
+**Trang chủ (Home Page):** Nơi hiển thị banner, danh mục nổi bật và các sản phẩm mới nhất.
+
+<img width="981" height="483" alt="image" src="https://github.com/user-attachments/assets/4c04df0b-49b5-46c0-bb19-151b3bf81ece" />
+
+
+### 2. Giao diện Quản trị viên (Admin Dashboard)
+
+**Quản lý Sản phẩm:** Giao diện dạng bảng (Table) giúp Admin dễ dàng thêm, sửa, xóa sản phẩm.
+
+ <img width="981" height="488" alt="image" src="https://github.com/user-attachments/assets/970ea44c-b99e-46fb-bf3c-d3fd3d099bdf" />
+
+**Bảng điều khiển (Dashboard & Thống kê):** Tổng quan về doanh thu, số lượng đơn hàng và biểu đồ bán hàng.
+
+ <img width="981" height="485" alt="image" src="https://github.com/user-attachments/assets/0dfeb202-b331-4c24-bca9-9981d30b7e44" />
+
+
+
+
