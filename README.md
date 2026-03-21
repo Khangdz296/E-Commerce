@@ -5,7 +5,7 @@ Một dự án website thương mại điện tử được xây dựng trên n�
 ## Công nghệ sử dụng (Tech Stack)
 
 * **Ngôn ngữ:** Java 
-* **Web Framework:** Java Servlet, JSP, JSTL 
+* **Backend:** Java Servlet, JSP, JSTL 
 * **ORM / Database Access:** Hibernate ORM 6.4.4
 * **Cơ sở dữ liệu:** MySQL 
 * **Quản lý thư viện & Build:** Apache Maven
@@ -32,3 +32,37 @@ mvn clean package
 ```bash
 http://localhost:8080/project-web-1.0-SNAPSHOT/
 ```
+## Các chức năng chính
+
+### Dành cho Khách hàng (User)
+* **Tài khoản:**
+  * Đăng ký tài khoản mới và Đăng nhập hệ thống.
+  * Quản lý thông tin hồ sơ cá nhân và địa chỉ giao hàng.
+* **Mua sắm & Khám phá:**
+  * Hiển thị danh sách sản phẩm.
+  * Xem thông tin chi tiết của từng sản phẩm (hình ảnh, giá cả, mô tả).
+  * Filter sản phẩm theo danh mục, thương hiệu, giá tiền
+  * Tìm kiếm sản phẩm.
+* **Giỏ hàng & Đơn hàng (Cart & Checkout):**
+  * Thêm sản phẩm vào giỏ hàng, cập nhật số lượng hoặc xóa sản phẩm.
+  * Tiến hành thanh toán và xác nhận thông tin đặt hàng.
+  * Theo dõi trạng thái đơn hàng và lịch sử các đơn hàng đã mua.
+  * Mã giảm giá.
+
+### Dành cho Quản trị viên (Admin Panel)
+* **Quản lý Sản phẩm & Danh mục (Catalog Management):**
+  * Thêm mới, chỉnh sửa, xóa và cập nhật trạng thái của từng sản phẩm và danh mục phân loại.
+* **Quản lý Đơn hàng (Order Management):**
+  * Theo dõi toàn bộ lịch sử đặt hàng, xử lý và cập nhật trạng thái giao dịch (Chờ duyệt, Đang giao, Đã hoàn thành, v.v.).
+* **Quản lý Khách hàng (Customer Management):**
+  * Xem và quản lý danh sách tài khoản người dùng.
+* **Quản lý Bình luận (Review Moderation):**
+  * Kiểm duyệt, theo dõi và quản lý các đánh giá, phản hồi từ người dùng đối với sản phẩm.
+* **Quản lý Mã giảm giá (Coupon & Promotion Management):**
+  * Tạo lập, cấu hình điều kiện và quản lý các chiến dịch khuyến mãi, mã giảm giá áp dụng khi thanh toán.
+* **Hệ thống Thông báo (Notification System):**
+  * Cấu hình và quản lý các thông báo đẩy/cập nhật hệ thống đến người dùng.
+* **Thống kê:**
+  * Hiển thị biểu đồ, thống kê dữ liệu bán hàng và theo dõi tình hình kinh doanh tổng quan.
+
+## Giao diện
