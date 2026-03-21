@@ -1,0 +1,9 @@
+# Bỏ qua thư mục build của Maven
+target/
+
+# Bỏ qua cấu hình của các IDE
+.idea/
+*.iml
+nb-configuration.xml
+nbproject/
+.vscode/
