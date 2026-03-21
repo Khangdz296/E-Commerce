@@ -9,7 +9,7 @@ Một dự án website thương mại điện tử được xây dựng trên n�
 * **ORM / Database Access:** Hibernate ORM 6.4.4 ![Hibernate](https://img.shields.io/badge/Hibernate-6.4.4-59666C?style=flat-square&logo=hibernate&logoColor=white)
 * **Cơ sở dữ liệu:** MySQL 8.x ![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=flat-square&logo=mysql&logoColor=white)
 * **Quản lý thư viện & Build:** Apache Maven ![Apache Maven](https://img.shields.io/badge/Apache_Maven-C71A22?style=flat-square&logo=apachemaven&logoColor=white)
-* **Web Server:** Apache Tomcat 19 ![Tomcat](https://img.shields.io/badge/Tomcat-10.1-brightgreen?logo=apache-tomcat&logoColor=white)
+* **Web Server:** Apache Tomcat 10 ![Tomcat](https://img.shields.io/badge/Tomcat-10.1-brightgreen?logo=apache-tomcat&logoColor=white)
 
 ## Hướng dẫn cài đặt và chạy dự án (Local Development)
 
