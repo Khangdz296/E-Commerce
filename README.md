@@ -4,12 +4,12 @@ Một dự án website thương mại điện tử được xây dựng trên n�
 
 ## Công nghệ sử dụng (Tech Stack)
 
-* **Ngôn ngữ:** Java 
-* **Backend:** Java Servlet, JSP, JSTL 
-* **ORM / Database Access:** Hibernate ORM 6.4.4
-* **Cơ sở dữ liệu:** MySQL 
-* **Quản lý thư viện & Build:** Apache Maven
-* **Web Server:** Apache Tomcat 11
+* **Ngôn ngữ:** Java (JDK 17/21) ![Java](https://img.shields.io/badge/Java-17+-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+* **Backend:** Java Servlet, JSP, JSTL ![Jakarta EE](https://img.shields.io/badge/Jakarta_EE-10-00529B?style=flat-square&logo=eclipse-foundation&logoColor=white)
+* **ORM / Database Access:** Hibernate ORM 6.4.4 ![Hibernate](https://img.shields.io/badge/Hibernate-6.4.4-59666C?style=flat-square&logo=hibernate&logoColor=white)
+* **Cơ sở dữ liệu:** MySQL 8.x ![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=flat-square&logo=mysql&logoColor=white)
+* **Quản lý thư viện & Build:** Apache Maven ![Apache Maven](https://img.shields.io/badge/Apache_Maven-C71A22?style=flat-square&logo=apachemaven&logoColor=white)
+* **Web Server:** Apache Tomcat 11 ![Tomcat](https://img.shields.io/badge/Tomcat-11-F8DC75?style=flat-square&logo=apachetomcat&logoColor=black)
 
 ## Hướng dẫn cài đặt và chạy dự án (Local Development)
 
