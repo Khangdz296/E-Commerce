@@ -9,28 +9,42 @@ Một dự án website thương mại điện tử được xây dựng trên n�
 * **ORM / Database Access:** Hibernate ORM 6.4.4 ![Hibernate](https://img.shields.io/badge/Hibernate-6.4.4-59666C?style=flat-square&logo=hibernate&logoColor=white)
 * **Cơ sở dữ liệu:** MySQL 8.x ![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=flat-square&logo=mysql&logoColor=white)
 * **Quản lý thư viện & Build:** Apache Maven ![Apache Maven](https://img.shields.io/badge/Apache_Maven-C71A22?style=flat-square&logo=apachemaven&logoColor=white)
-* **Web Server:** Apache Tomcat 11 ![Tomcat](https://img.shields.io/badge/Tomcat-11-F8DC75?style=flat-square&logo=apachetomcat&logoColor=black)
+* **Web Server:** Apache Tomcat 19 ![Tomcat](https://img.shields.io/badge/Tomcat-10.1-brightgreen?logo=apache-tomcat&logoColor=white)
 
 ## Hướng dẫn cài đặt và chạy dự án (Local Development)
 
-Để chạy dự án này trên máy cá nhân, bạn cần cài đặt sẵn JDK, MySQL (XAMPP/Workbench), Apache Tomcat và Maven.
+Để chạy dự án này trên máy cá nhân, bạn cần cài đặt sẵn JDK, MySQL (XAMPP/Workbench) và Maven.
 
 ### Bước 1: Clone mã nguồn
 ```bash
 git clone https://github.com/Khangdz296/E-Commerce.git
 ```
-### Bước 2: Cấu hình database
-### Bước 3: Build dự án bằng Maven
-Mở Terminal tại thư mục gốc của dự án và chạy lệnh sau để tải thư viện và đóng gói thành file .war:
+### Bước 2: Cấu hình Database
+1. Mở MySQL Workbench, tạo một database mới tên là `pcshop`.
+2. Chạy file script SQL (Dump20260315.sql)để khởi tạo bảng và dữ liệu mẫu.
+3. Tìm đến file cấu hình kết nối tại: 
+   `src/main/resources/META-INF/persistence.xml`
+4. Cập nhật username và password khớp với tài khoản MySQL dưới máy của bạn:
+
+```xml
+<property name="jakarta.persistence.jdbc.user" value="your_username"/>
+<property name="jakarta.persistence.jdbc.password" value="your_password"/>
+```
+### Bước 3: Build và Chạy ứng dụng
+Bạn không cần cài đặt Web Server rời (như Tomcat ngoài), ứng dụng đã tích hợp sẵn **Embedded Tomcat**.
+
+1. **Build dự án:** (Chạy lệnh này khi mới tải code hoặc sau khi sửa code Java)
 ```bash
 mvn clean package
 ```
-### Bước 4: Triển khai lên Tomcat (Deploy)
-1. Thêm Apache Tomcat vào IDE của bạn.
-2. Deploy file .war vừa tạo lên server Tomcat.
-3. Start server và truy cập vào ứng dụng tại:
+2. Chạy ứng dụng: (Sau khi build thành công, file JAR sẽ nằm trong thư mục target)
 ```bash
-http://localhost:8080/project-web-1.0-SNAPSHOT/
+java -jar target/project-web-1.0-SNAPSHOT.jar
+```
+### Bước 4: Truy cập ứng dụng
+Sau khi Terminal hiển thị dòng chữ Running Application at: http://localhost:8080/home, hãy mở trình duyệt và truy cập vào đường dẫn sau:
+```bash
+http://localhost:8080/home
 ```
 ## Các chức năng chính
 
