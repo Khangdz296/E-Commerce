@@ -7,3 +7,17 @@ target/
 nb-configuration.xml
 nbproject/
 .vscode/
+
+# Bỏ qua file rác của Maven Shade Plugin
+dependency-reduced-pom.xml
+
+# Bỏ qua thư mục tạm của Embedded Tomcat (đã bao gồm log bên trong)
+tomcat.8080/
+tomcat.*/
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
