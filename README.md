@@ -20,27 +20,36 @@ Một dự án website thương mại điện tử được xây dựng trên n�
 git clone https://github.com/Khangdz296/E-Commerce.git
 ```
 ### Bước 2: Cấu hình Database
-1. Mở MySQL Workbench, tạo một database mới tên là `pcshop`.
-2. Chạy file script SQL (Dump20260315.sql)để khởi tạo bảng và dữ liệu mẫu.
-3. Tìm đến file cấu hình kết nối tại: 
-   `src/main/resources/META-INF/persistence.xml`
-4. Cập nhật username và password khớp với tài khoản MySQL dưới máy của bạn:
-
-```xml
-<property name="jakarta.persistence.jdbc.user" value="your_username"/>
-<property name="jakarta.persistence.jdbc.password" value="your_password"/>
-```
+1. **Tạo Schema:** Mở MySQL Workbench, tạo một database mới bằng lệnh SQL sau (tên phải chính xác là `ecommerce` để khớp với cấu hình dự án):
+   
+   ```sql
+   CREATE DATABASE ecommerce;
+   ```
+2. Import dữ liệu:
+   * Vào menu Server -> Data Import.
+   * Chọn Import from Self-Contained File và dẫn đến file Dump20260315.sql trong thư mục dự án.
+   * Tại mục Default Target Schema, chọn ecommerce.
+   * Nhấn nút Start Import để khởi tạo toàn bộ bảng và dữ liệu mẫu.
+3. Cấu hình kết nối:
+   Mở file src/main/resources/META-INF/persistence.xml và cập nhật username/password MySQL của bạn:
+   
+   ```xml
+   <property name="jakarta.persistence.jdbc.user" value="your_username"/>
+   <property name="jakarta.persistence.jdbc.password" value="your_password"/>
+   ```
 ### Bước 3: Build và Chạy ứng dụng
 Bạn không cần cài đặt Web Server rời (như Tomcat ngoài), ứng dụng đã tích hợp sẵn **Embedded Tomcat**.
 
 1. **Build dự án:** (Chạy lệnh này khi mới tải code hoặc sau khi sửa code Java)
-```bash
-mvn clean package
-```
+   
+   ```bash
+   mvn clean package
+   ```
 2. Chạy ứng dụng: (Sau khi build thành công, file JAR sẽ nằm trong thư mục target)
-```bash
-java -jar target/project-web-1.0-SNAPSHOT.jar
-```
+   
+   ```bash
+   java -jar target/project-web-1.0-SNAPSHOT.jar
+   ```
 ### Bước 4: Truy cập ứng dụng
 Sau khi Terminal hiển thị dòng chữ Running Application at: http://localhost:8080/home, hãy mở trình duyệt và truy cập vào đường dẫn sau:
 ```bash
