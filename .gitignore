@@ -21,3 +21,5 @@ tomcat.*/
 # OS files
 .DS_Store
 Thumbs.db
+README.md
+src/main/resources/config.properties
