@@ -120,6 +120,11 @@ http://localhost:8080/home
 
  <img width="981" height="485" alt="image" src="https://github.com/user-attachments/assets/0dfeb202-b331-4c24-bca9-9981d30b7e44" />
 
+## Author
+* **Dương Đình Ngọc Khang - 23162036**
+* **Đỗ Đoàn Duy Hoàng - 23162025**
+* **Cao Đăng Huy - 23162028**
+* **Trần Nguyễn Nhật Huy - 23162031**
 
 
 
