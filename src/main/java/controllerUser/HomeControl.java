@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import data.AnnouncementDAO;
 import data.CategoryDAO;
 
-@WebServlet(name = "HomeControl", urlPatterns = {"/home"})
+@WebServlet(name = "HomeControl", urlPatterns = { "/home" })
 public class HomeControl extends HttpServlet {
 
     @Override
