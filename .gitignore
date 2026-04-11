@@ -22,4 +22,4 @@ tomcat.*/
 .DS_Store
 Thumbs.db
 README.md
-src/main/resources/config.properties
+src/main/resources/application.properties
