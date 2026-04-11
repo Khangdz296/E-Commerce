@@ -29,11 +29,11 @@ public class ChatbotService {
 
     private static String loadApiKey() {
         try (InputStream is = ChatbotService.class.getClassLoader()
-                .getResourceAsStream("config.properties")) {
+                .getResourceAsStream("application.properties")) {
             if (is == null) {
                 throw new RuntimeException(
                     "Không tìm thấy file config.properties. " +
-                    "Hãy tạo file src/main/resources/config.properties với nội dung: " +
+                    "Hãy tạo file src/main/resources/application.properties với nội dung: " +
                     "groq.api.key=YOUR_KEY_HERE"
                 );
             }
