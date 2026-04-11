@@ -89,7 +89,6 @@ public class AccountDAO {
             if (tx.isActive()) {
                 tx.rollback();
             }
-            e.printStackTrace();
             return false;
         } finally {
             em.close();
@@ -105,7 +104,6 @@ public class AccountDAO {
             return true;
         } catch (Exception e) {
             em.getTransaction().rollback();
-            e.printStackTrace();
             return false;
         } finally {
             em.close();
