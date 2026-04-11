@@ -22,8 +22,11 @@ public class ForgotPasswordServlet extends HttpServlet {
 
         if (acc != null) {
             String otp = String.valueOf((int) (Math.random() * 900000) + 100000);
+            req.getSession().removeAttribute("isOtpVerified");
             req.getSession().setAttribute("otp", otp);
             req.getSession().setAttribute("email", email);
+            req.getSession().setAttribute("otp_timestamp", System.currentTimeMillis());
+            req.getSession().setAttribute("otp_attempts", 0);
 
             String subject = "Xác nhận OTP khôi phục mật khẩu";
             String body = "Mã OTP của bạn là: " + otp + "\nMã có hiệu lực trong 5 phút.";
