@@ -104,10 +104,11 @@ public class AccountDAO {
             return true;
         } catch (Exception e) {
             em.getTransaction().rollback();
-            return false;
+            System.err.println("Lỗi tại AccountDAO: " + e.getMessage());
         } finally {
             em.close();
         }
+        return false;
     }
 
 }
