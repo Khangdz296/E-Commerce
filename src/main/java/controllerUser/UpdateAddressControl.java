@@ -24,6 +24,7 @@ public class UpdateAddressControl extends HttpServlet {
             resp.sendRedirect("login.jsp");
         }
     }
+    
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
@@ -32,6 +33,14 @@ public class UpdateAddressControl extends HttpServlet {
         HttpSession session = req.getSession(false);
         if (session == null || session.getAttribute("account") == null) {
             resp.sendRedirect("login.jsp");
+            return;
+        }
+        
+        String csrfToken = req.getParameter("csrfToken");
+        String sessionCsrfToken = (String) session.getAttribute("csrfToken");
+        
+        if (csrfToken == null || sessionCsrfToken == null || !csrfToken.equals(sessionCsrfToken)) {
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
