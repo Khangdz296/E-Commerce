@@ -216,6 +216,7 @@
                                                         <button type="submit" class="btn btn-outline-primary btn-sm w-100">
                                                             <i class="fas fa-cart-plus me-1"></i> Thêm vào giỏ
                                                         </button>
+                                                        <input type="hidden" name="csrfToken" value="${csrfToken}">
                                                     </form>
                                                     <a href="${pageContext.request.contextPath}/buyNow?pid=${i.id}" class="btn btn-primary btn-sm flex-grow-1">
                                                         Mua ngay

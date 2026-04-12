@@ -66,7 +66,6 @@
                                                         <form action="${pageContext.request.contextPath}/cart" method="post" class="remove-form">
                                                             <input type="hidden" name="action" value="remove">
                                                             <input type="hidden" name="productId" value="${item.product.id}">
-                                                            <input type="hidden" name="csrfToken" value="${csrfToken}">
                                                             <button type="submit" class="btn-remove">
                                                                 <i class="fas fa-trash-alt"></i> Xóa
                                                             </button>
@@ -78,7 +77,6 @@
                                                     <form action="${pageContext.request.contextPath}/cart" method="post">
                                                         <input type="hidden" name="action" value="update">
                                                         <input type="hidden" name="productId" value="${item.product.id}">
-                                                        <input type="hidden" name="csrfToken" value="${csrfToken}">
                                                         <input type="number" name="quantity" value="${item.quantity}" min="1" class="quantity-input" onchange="this.form.submit()">
                                                     </form>
                                                 </div>
