@@ -49,10 +49,6 @@ public class LoginServlet extends HttpServlet {
             HttpSession session = req.getSession();
             session.setAttribute("account", account);
 
-            // Generate new CSRF token after successful login
-            String csrfToken = UUID.randomUUID().toString();
-            session.setAttribute("csrfToken", csrfToken);
-
             if (account instanceof User) {
                 List<LineItem> cart = LineItemDAO.getCartItemsByUser((User) account);
                 session.setAttribute("cart", cart);
