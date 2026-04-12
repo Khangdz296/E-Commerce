@@ -14,6 +14,7 @@ import model.Admin;
 import model.LineItem;
 import data.LineItemDAO;
 import java.util.List;
+import java.util.UUID;
 
 @WebServlet("/client/login")
 public class LoginServlet extends HttpServlet {
@@ -23,6 +24,16 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        HttpSession session = req.getSession(false);
+        
+        // Generate CSRF token if it doesn't exist
+        if (session == null || session.getAttribute("csrfToken") == null) {
+            session = req.getSession();
+            String csrfToken = UUID.randomUUID().toString();
+            session.setAttribute("csrfToken", csrfToken);
+        }
+        
+        req.setAttribute("csrfToken", session.getAttribute("csrfToken"));
         req.getRequestDispatcher("/client/login.jsp").forward(req, resp);
     }
 
@@ -37,6 +48,10 @@ public class LoginServlet extends HttpServlet {
         if (account != null && account.getPassword().equals(data.PasswordUtil.hashPassword(password))) {
             HttpSession session = req.getSession();
             session.setAttribute("account", account);
+
+            // Generate new CSRF token after successful login
+            String csrfToken = UUID.randomUUID().toString();
+            session.setAttribute("csrfToken", csrfToken);
 
             if (account instanceof User) {
                 List<LineItem> cart = LineItemDAO.getCartItemsByUser((User) account);

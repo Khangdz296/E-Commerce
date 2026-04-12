@@ -26,6 +26,13 @@ public class ChangeProfileServlet extends HttpServlet {
             return;
         }
 
+        String csrfToken = req.getParameter("csrfToken");
+        String sessionCsrfToken = (String) session.getAttribute("csrfToken");
+
+        if (!csrfToken.equals(sessionCsrfToken)) {
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
         String name = req.getParameter("name");
         String phone = req.getParameter("phone");
         String newEmail = req.getParameter("email");

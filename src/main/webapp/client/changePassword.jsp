@@ -42,6 +42,7 @@
                     <button type="submit" class="btn-primary">Lưu thay đổi</button>
                     <a href="${pageContext.request.contextPath}/client/profile" class="btn-secondary">Hủy</a>
                 </div>
+                <input type="hidden" name="csrfToken" value="${csrfToken}">
             </form>
         </div>
     </body>
