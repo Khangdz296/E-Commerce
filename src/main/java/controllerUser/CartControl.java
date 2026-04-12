@@ -104,7 +104,7 @@ public class CartControl extends HttpServlet {
                 case "add":
                     productId = Long.parseLong(request.getParameter("productId"));
                     int quantity = 1; // Mặc định
-                    String quantityString = request.getParameter("quantity");
+                        String quantityString = request.getParameter("quantity");
                     if (quantityString != null && !quantityString.isEmpty()) {
                         quantity = Integer.parseInt(quantityString);
                     }
@@ -126,6 +126,10 @@ public class CartControl extends HttpServlet {
     }
 
     private void addItem(long productId, int quantity, List<LineItem> cart) {
+        if (quantity <= 0) {
+            return;
+        }
+
         for (LineItem item : cart) {
             if (item.getProduct().getId() == productId) {
                 item.setQuantity(item.getQuantity() + quantity);
