@@ -30,6 +30,7 @@
                 </div>
 
                 <button type="submit" class="submit-btn">Lưu thay đổi</button>
+                <input type="hidden" name="csrfToken" value="${csrfToken}">
             </form>
         </div>
 

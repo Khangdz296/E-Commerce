@@ -79,6 +79,7 @@
                             <input type="text" class="form-control" id="otp" name="otp" maxlength="6" placeholder="6 chữ số OTP" required>
                         </div>
                         <button type="submit" class="btn btn-success w-100">Xác nhận</button>
+                        <input type="hidden" name="csrfToken" value="${csrfToken}">
                     </form>
                     <c:if test="${not empty error}">
                         <div class="alert alert-danger mt-3">${error}</div>

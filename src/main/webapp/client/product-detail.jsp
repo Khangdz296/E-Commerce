@@ -412,6 +412,7 @@
                                             <button type="submit" class="btn btn-primary">
                                                 <i class="fa-solid fa-paper-plane me-2"></i>Gửi đánh giá
                                             </button>
+                                            <input type="hidden" name="csrfToken" value="${csrfToken}">
                                         </form>
                                     </div>
                                 </c:when>

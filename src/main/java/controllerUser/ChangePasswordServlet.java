@@ -6,6 +6,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
+import java.util.UUID;
 import model.Account;
 
 @WebServlet("/client/changePassword")
@@ -17,6 +18,19 @@ public class ChangePasswordServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        HttpSession session = req.getSession(false);
+        if (session == null || session.getAttribute("account") == null) {
+            resp.sendRedirect(req.getContextPath() + "/client/login.jsp");
+            return;
+        }
+        
+        // Generate CSRF token if it doesn't exist
+        if (session.getAttribute("csrfToken") == null) {
+            String csrfToken = UUID.randomUUID().toString();
+            session.setAttribute("csrfToken", csrfToken);
+        }
+        
+        req.setAttribute("csrfToken", session.getAttribute("csrfToken"));
         req.getRequestDispatcher("/client/changePassword.jsp").forward(req, resp);
     }
 
@@ -29,7 +43,16 @@ public class ChangePasswordServlet extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + "/client/login.jsp");
             return;
         }
-
+        
+        // Check CSRF token
+        String csrfToken = req.getParameter("csrfToken");
+        String sessionCsrfToken = (String) session.getAttribute("csrfToken");
+        
+        if (csrfToken == null || sessionCsrfToken == null || !csrfToken.equals(sessionCsrfToken)) {
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
+        
         Account currentAcc = (Account) session.getAttribute("account");
 
         String oldPassword = req.getParameter("oldPassword");
